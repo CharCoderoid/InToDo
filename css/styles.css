@@ -99,7 +99,7 @@ p{
 .deleteBtn {
     cursor: pointer;
 }
-.completed {
+tr.completed td:not(.deleteBtn) {
     text-decoration: line-through;
 }
 
