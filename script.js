@@ -9,35 +9,39 @@ now.textContent = formatDate(today);
 function addItem(){
     const input = inputItem.value.trim();
     const course = courseItems.value;
-    const date = dateItem.value;
+    const dueDate = dateItem.value;
+
     
-    if (!input || !date){
+    if (!input || !dueDate){
         alert("Please fill out the task");
         return;
     }
-    const dateObj = new Date(`${date}T00:00:00`);
+    
+    const dateObj = new Date(`${dueDate}T23:59:00`);
     const formatDue = formatDate(dateObj); 
-
     const tr = document.createElement("tr");
+
+    const daysLeft = calculateDate(dateObj);
     tr.innerHTML = ` 
-    <tr>
         <td><input type="checkbox" class="checkbox"></td>
         <td class="task" id="task">${input}</td> 
         <td class="course" id="course">${course}</td> 
         <td class="date" id="date">${formatDue}</td> 
-    </tr>
+        <td class="timeCount" id="timeCount">${daysLeft}</td>
     `
 
     taskList.appendChild(tr);
     inputItem.value = ""; 
     dateItem.value = ""; 
-
+    
+    //Checkbox on the done column 
     const check = tr.querySelector(".checkbox"); 
 
     check.addEventListener("click", function () {
         tr.classList.toggle("completed", check.checked); 
     });
 
+    //Editing task from the table
      const editTask = tr.querySelector(".task");
      const taskSpan = tr.querySelector("#task");
      editTask.addEventListener("click", function () {
@@ -67,8 +71,10 @@ function addItem(){
         });
     });
 
+    //Editing date from the table
     const editDate = tr.querySelector(".date");
     const dateSpan = tr.querySelector("#date");
+    const dateLeft = tr.querySelector("#timeCount");
     editDate.addEventListener("click", function () {
         const editInput = document.createElement("input");
         editInput.type = "date"; 
@@ -79,19 +85,22 @@ function addItem(){
 
         function saveDate() {
             if (editInput.value) {
-                const newDateObj = new Date(`${editInput.value}T00:00:00`);
+                const newDateObj = new Date(`${editInput.value}T23:59:00`);
                 dateSpan.textContent = formatDate(newDateObj); 
+                dateLeft.textContent = calculateDate(newDateObj);
                 dateSpan.dataset.rawDate = editInput.value; 
                 check.checked = false;
                 tr.classList.remove("completed"); 
             }
             editInput.replaceWith(dateSpan); 
+
         }
 
         editInput.addEventListener("change", saveDate);
         editInput.addEventListener("blur", saveDate);
     });
 
+    //Editing course from the table 
     const courseSpan = tr.querySelector(".course");
     courseSpan.addEventListener("click", function () {
         const editSelect = courseItems.cloneNode(true);
@@ -125,4 +134,19 @@ function formatDate(d){
     return formattedDate; 
 }
 
+//Assumes there is a due date input 
+function calculateDate(d){
+    const todayUTC = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
+    const dUTC = Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
+
+    const msPerDay = 1000 * 60 * 60 * 24;
+    const daysRemain = Math.round((dUTC - todayUTC) / msPerDay);
+
+    let label = Math.abs(daysRemain); 
+
+    label += Math.abs(daysRemain) === 1 ? " day" : " days";
+    label += daysRemain >= 0 ? " left" : " overdue"; 
+
+    return label; 
+}
 
