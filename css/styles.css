@@ -84,7 +84,7 @@ p{
         text-align: center;
         overflow: hidden;
     }
-
+    
     .course-input, input[type="date"], input[type="text"]{
         display: block;
         width: 100%;
@@ -92,6 +92,13 @@ p{
     }
 }
 
+.timeCount{
+    cursor: default;
+}
+
+.deleteBtn {
+    cursor: pointer;
+}
 .completed {
     text-decoration: line-through;
 }

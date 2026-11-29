@@ -28,6 +28,7 @@ function addItem(){
         <td class="course" id="course">${course}</td> 
         <td class="date" id="date">${formatDue}</td> 
         <td class="timeCount" id="timeCount">${daysLeft}</td>
+        <td class="deleteBtn" id="deleteBtn">&#9003;</td>
     `
 
     taskList.appendChild(tr);
@@ -40,6 +41,12 @@ function addItem(){
     check.addEventListener("click", function () {
         tr.classList.toggle("completed", check.checked); 
     });
+
+    //Delete button
+    const del = tr.querySelector(".deleteBtn");
+     del.addEventListener("click", function () {
+        if (confirm("Are you sure you want to delete this task?")) tr.remove(); 
+     })
 
     //Editing task from the table
      const editTask = tr.querySelector(".task");
