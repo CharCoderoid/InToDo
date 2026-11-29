@@ -103,3 +103,7 @@ tr.completed td:not(.deleteBtn) {
     text-decoration: line-through;
 }
 
+th{
+    resize: horizontal;
+    overflow: auto;
+}
