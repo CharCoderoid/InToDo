@@ -157,3 +157,31 @@ function calculateDate(d){
     return label; 
 }
 
+//Sorting 
+function sortDate(){
+    let i = 0;
+    let change = true; 
+    let shouldSwap = true; 
+    while (change){
+        change = false;
+        rows = taskList.rows;
+        for (i = 1; i < (rows.length -1); i++){
+            shouldSwap = false; 
+            a = rows[i].getElementsByTagName("TD")[3];
+            b = rows[i+1].getElementsByTagName("TD")[3];
+
+            const timeA = Date.parse(a.textContent.trim());
+            const timeB = Date.parse(b.textContent.trim())
+
+            const aValid = !Number.isNaN(timeA);
+            const bValid = !Number.isNaN(timeB);
+
+            shouldSwap = (aValid && bValid && timeA > timeB) || (!aValid && bValid);
+            
+            if (shouldSwap){
+                rows[i].parentNode.insertBefore(rows[i+1], rows[i]);
+                change = true; 
+            }
+        }
+    }
+}
