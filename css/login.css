@@ -1,0 +1,37 @@
+
+body {
+    min-height: calc(100vh - 3rem);
+}
+
+h2 {
+    text-align: center;
+}
+form {
+    
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    width: 50%;
+    font-size: 1rem;
+    gap: 0.5rem;
+    font-weight: bold;
+}
+input, .submitBtn {
+    padding: 0.5rem;
+}
+input {
+    width: 100%;
+    font-size: 1rem;
+    margin: 0.5rem 0;
+    border: 1px black solid;
+    border-radius: .5rem;
+}
+
+.error {
+    color: red;
+}
+
+.submitBtn {
+    background-color: rgb(173, 173, 173);
+}
+

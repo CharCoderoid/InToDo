@@ -21,18 +21,18 @@ body {
     min-height: 100vh;
 }
 
-header {
+header, p {
     text-align: center;
 }
 
 h1{
     margin-bottom: 0;
+    font-size: 2rem;
 }
 
 p{
     margin: 0.5rem 0 2rem;
     font-style: italic;
-    text-align: center;
 }
 .today{
     font-weight: bold;

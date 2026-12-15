@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="name" content="Charlotte K">
+  <meta name="description" content="Login page for InToDo">
+  <title>InToDo - Login</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+  <header>
+    <h1> InToDo </h1>
+  </header>
+  
+  <form action="#">
+      <h2> Login </h2>
+      <label for="email">Email
+        <input type="email" placeholder="Enter Email" id="email">
+      </label>
+      <label for="password">Password
+        <input type="password" placeholder="Enter Password" id="pwd">
+      </label>
+      <button class="submitBtn" id="submitBtn" type="submit"> Login </button>
+      <p id="error" class="error"></p>
+      <p>New/don't have an account <a href="register.html">signup here</a></p>
+  </form>
+  <script type="module" src="js/login.js"></script>
+</body>
+</html>
