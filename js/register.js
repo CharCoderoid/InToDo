@@ -25,7 +25,7 @@ signUp.addEventListener("submit", async(e) => {
   .then((userCredential) => {
     // Signed up 
     const user = userCredential.user;
-    window.location.href = "index.html";
+    window.location.href = "setup.html";
     // ...
   })
   .catch((error) => {

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="name" content="Charlotte K">
+  <meta name="description" content="Setting up your page for InToDo">
+  <title>InToDo - Setup</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+  <header>
+    <h1> InToDo - Setup </h1>
+  </header>
+  <form id="setup" action="#">
+      <h2> Setup your account </h2>
+      <label for="name">First name
+        <input type="text" placeholder="John" id="fname" required>
+      </label>
+      <label for="name">Last name
+        <input type="text" placeholder="Doe" id="lname" required>
+      </label>
+      <label for="quantity"> Classes you are taking (separate with comma)
+        <input type="text" placeholder="English, Math, History, Science" id="course" name="course" required>
+      </label>
+      
+      <button class="submitBtn" id="submitBtn" type="submit"> Create Account </button>
+      <p id="error" class="error"></p>
+      <p>Already have an account? <a href="login.html">login here</a></p>
+    </form>
+  <script type="module" src="js/setup.js"></script>
+</body>
+</html>
