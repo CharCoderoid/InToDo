@@ -9,8 +9,8 @@ const dateItem = document.getElementById("date-box");
 const courseItems = document.getElementById("course");
 const taskList = document.getElementById("task-list"); 
 const now = document.getElementById("today");
-const welcomeMsg = document.getElementById("greetings"); // Optional greeting element in index.html
-const logoutBtn = document.getElementById("logout-btn");     // Optional logout button in index.html
+const welcomeMsg = document.getElementById("greetings"); // greeting element in index.html
+const logoutBtn = document.getElementById("logout");     // logout button in index.html
 
 const today = new Date(); 
 if (now) now.textContent = formatDate(today);
@@ -36,7 +36,7 @@ async function loadUserProfile(uid) {
             const userData = userSnap.data();
 
             if (welcomeMsg) {
-                welcomeMsg.textContent = `Welcome back, ${userData.firstName}!`;
+                welcomeMsg.textContent = `${userData.firstName}'s To Do List`;
             }
 
             // Populate the #course dropdown with the user's saved courses
